@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подбор и сопровождение кандидатов для поступления на военную службу по контракту. Консультация по направлениям, требованиям и порядку оформления.">
+  <title>ProRecruiting — подбор кандидатов на службу по контракту</title>
+  <style>
+    :root{
+      --bg:#101311; --panel:#191e1a; --panel2:#202720; --text:#f2f3ed;
+      --muted:#a9b1a7; --accent:#c5a66b; --accent2:#d8bd88; --line:#303a31;
+      --green:#7e9279;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(16,19,17,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:800;letter-spacing:.04em;font-size:19px}
+    .brand span{color:var(--accent)}
+    nav{display:flex;gap:26px;color:var(--muted);font-size:14px}
+    nav a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:8px;background:var(--accent);color:#171812;font-weight:700;border:1px solid var(--accent);transition:.2s}
+    .btn:hover{background:var(--accent2);transform:translateY(-1px)}
+    .btn.ghost{background:transparent;color:var(--text);border-color:#596254}
+    .hero{padding:90px 0 78px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-140px;background:radial-gradient(circle,rgba(197,166,107,.13),transparent 68%);pointer-events:none}
+    .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.07;letter-spacing:-.04em;margin:20px 0 24px;max-width:780px}
+    h1 em{font-style:normal;color:var(--accent2)}
+    .lead{max-width:650px;color:var(--muted);font-size:18px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 42px}
+    .note{font-size:12px;color:#879087;max-width:700px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px}
+    .stat{padding:20px;border:1px solid var(--line);background:rgba(25,30,26,.72);border-radius:10px}
+    .stat strong{display:block;color:var(--accent2);font-size:17px;margin-bottom:5px}
+    .stat span{font-size:13px;color:var(--muted)}
+    section{padding:78px 0}
+    .section-head{max-width:700px;margin-bottom:36px}
+    h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:12px 0}
+    .section-head p{color:var(--muted);font-size:16px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:12px}
+    .num{color:var(--accent);font-size:12px;letter-spacing:.1em;font-weight:700}
+    .card h3{margin:14px 0 10px;font-size:20px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .requirements{background:#151915;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .req-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .req{display:flex;gap:14px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .check{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;background:rgba(197,166,107,.15);color:var(--accent)}
+    .req h3{margin:0 0 5px;font-size:16px}
+    .req p{margin:0;color:var(--muted);font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .step{border-top:2px solid var(--accent);padding:22px 4px 0}
+    .step b{font-size:13px;color:var(--accent);letter-spacing:.1em}
+    .step h3{font-size:17px;margin:12px 0 8px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+    .contact-info p{color:var(--muted)}
+    form{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px}
+    input,select,textarea{width:100%;padding:13px 14px;border:1px solid #3b463c;border-radius:7px;background:#111511;color:var(--text);font:inherit;margin-bottom:16px}
+    input:focus,select:focus,textarea:focus{outline:1px solid var(--accent)}
+    textarea{min-height:100px;resize:vertical}
+    .form-note{font-size:11px;color:#879087;margin-top:12px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#899289;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .disclaimer{font-size:12px;color:#879087;max-width:900px;margin-top:14px}
+    @media(max-width:800px){nav{display:none}.cards{grid-template-columns:1fr}.req-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.hero{padding:64px 0}.stats{grid-template-columns:1fr}.stat{padding:16px}section{padding:58px 0}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.steps{grid-template-columns:1fr}.hero-actions .btn{width:100%}.nav{height:64px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">PRO<span>RECRUITING</span></a>
+    <nav>
+      <a href="#services">Что делаем</a><a href="#requirements">Требования</a><a href="#process">Этапы</a><a href="#contact">Связаться</a>
+    </nav>
+    <a class="btn" href="#contact">Оставить заявку</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Профессиональный подбор кандидатов</div>
+      <h1>Помогаем разобраться<br>с поступлением на <em>службу по контракту</em></h1>
+      <p class="lead">Консультация по доступным направлениям, предварительная оценка соответствия требованиям и сопровождение кандидата на этапах обращения в пункт отбора.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Получить консультацию</a>
+        <a class="btn ghost" href="#process">Как проходит подбор</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>Персональный подход</strong><span>Обсуждаем ситуацию и пожелания кандидата</span></div>
+        <div class="stat"><strong>Понятные этапы</strong><span>Объясняем порядок обращения и оформления</span></div>
+        <div class="stat"><strong>На связи</strong><span>Помогаем с организационными вопросами</span></div>
+      </div>
+      <p class="note">Информационный сайт независимого рекрутингового проекта. Не является официальным ресурсом Министерства обороны или пункта отбора.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Наше направление</div>
+        <h2>Подбор и сопровождение кандидатов</h2>
+        <p>Помогаем получить первичную информацию и сориентироваться в процессе поступления на военную службу по контракту.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="num">01 / КОНСУЛЬТАЦИЯ</div><h3>Разбор ситуации</h3><p>Обсудим возраст, документы, опыт и пожелания. Подскажем, какие вопросы стоит уточнить у официального пункта отбора.</p></article>
+        <article class="card"><div class="num">02 / НАПРАВЛЕНИЕ</div><h3>Подбор вариантов</h3><p>Поможем ознакомиться с возможными направлениями и предварительными требованиями. Итоговое решение принимают уполномоченные органы.</p></article>
+        <article class="card"><div class="num">03 / СОПРОВОЖДЕНИЕ</div><h3>Организационная помощь</h3><p>Сориентируем по последовательности обращения, подготовке документов и дальнейшим шагам оформления.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="requirements" id="requirements">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Предварительная информация</div>
+        <h2>Что важно для кандидата</h2>
+        <p>Требования могут отличаться в зависимости от должности, подразделения и действующих правил. Ниже — общие моменты для первичного обсуждения.</p>
+      </div>
+      <div class="req-grid">
+        <div class="req"><div class="check">✓</div><div><h3>Возраст и документы</h3><p>Возрастные рамки и комплект документов уточняются по конкретному направлению.</p></div></div>
+        <div class="req"><div class="check">✓</div><div><h3>Состояние здоровья</h3><p>Категорию годности и медицинские ограничения определяют уполномоченные специалисты.</p></div></div>
+        <div class="req"><div class="check">✓</div><div><h3>Правовые ограничения</h3><p>Наличие ограничений проверяется в установленном порядке при официальном оформлении.</p></div></div>
+        <div class="req"><div class="check">✓</div><div><h3>Личные обстоятельства</h3><p>Важно заранее обсудить ожидания, условия и вопросы, которые имеют значение для кандидата.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Порядок работы</div>
+        <h2>Четыре понятных шага</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>ШАГ 01</b><h3>Заявка</h3><p>Оставляете контакты и удобный способ связи.</p></div>
+        <div class="step"><b>ШАГ 02</b><h3>Первичный разговор</h3><p>Уточняем запрос, основные данные и вопросы.</p></div>
+        <div class="step"><b>ШАГ 03</b><h3>Консультация</h3><p>Обсуждаем возможные варианты и порядок действий.</p></div>
+        <div class="step"><b>ШАГ 04</b><h3>Официальное оформление</h3><p>Кандидат обращается в уполномоченные органы для проверок и принятия решений.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="requirements">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Связаться с рекрутером</div>
+        <h2>Начнём с консультации</h2>
+        <p>Оставьте заявку — обсудим ваш вопрос и сориентируем по дальнейшим действиям.</p>
+        <p><strong style="color:var(--text)">ProRecruiting</strong><br>Подбор кандидатов на службу по контракту</p>
+        <p class="note">Здесь можно добавить ваш телефон, Telegram и другие актуальные контакты перед публикацией сайта.</p>
+      </div>
+      <form id="leadForm">
+        <label for="name">Как к вам обращаться</label>
+        <input id="name" name="name" placeholder="Имя" required>
+        <label for="phone">Номер телефона</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required>
+        <label for="age">Возраст</label>
+        <select id="age" name="age" required><option value="">Выберите возраст</option><option>До 25 лет</option><option>25–35 лет</option><option>36–45 лет</option><option>Старше 45 лет</option></select>
+        <label for="message">Что хотите уточнить? (необязательно)</label>
+        <textarea id="message" name="message" placeholder="Ваш вопрос или пожелания"></textarea>
+        <button class="btn" type="submit" style="width:100%;cursor:pointer">Подготовить заявку</button>
+        <p class="form-note">Демо-форма: пока не отправляет данные на сервер. Перед публикацией подключите безопасный сервис приёма заявок и разместите политику обработки персональных данных.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row"><div>© 2026 ProRecruiting. Информационно-консультационный проект.</div><a href="#top">Наверх ↑</a></div>
+    <p class="disclaimer">Сайт не является официальным ресурсом государственных органов. Информация носит ознакомительный характер и не гарантирует прохождение отбора, заключение контракта, назначение на конкретную должность или получение выплат. Решения и условия определяются уполномоченными органами и действующими документами.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Это демонстрационная форма. Для реального приёма заявок её нужно подключить к сервису отправки или CRM.');
+  });
+</script>
+</body>
+</html>
